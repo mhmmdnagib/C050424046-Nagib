@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+        --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+                'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:root {
+    --color-bg: #f7fbff;
+    --color-surface: #ffffff;
+    /* Match login gradient colors */
+    --color-primary: #667eea; /* gradient start */
+    --color-primary-600: #764ba2; /* gradient end */
+    --color-secondary: #06b6d4;
+    --color-accent: #7c3aed;
+    --color-success: #16a34a;
+    --color-danger: #dc2626;
+    --color-muted: #6b7280;
+    --text-color: #0f172a;
+    --link-color: var(--color-primary);
+    --border-color: #e6edf3;
+    --focus-ring: rgba(102,126,234,0.18);
+}
+
+/* Dark theme override class: add `theme-dark` on body to enable */
+.theme-dark {
+    --color-bg: #071029;
+    --color-surface: #071129;
+    --text-color: #e6eef8;
+    --border-color: #102436;
+    --link-color: #60a5fa;
+    --focus-ring: rgba(96,165,250,0.14);
+    --color-muted: #94a3b8;
+}
+
+@layer base {
+    html, body {
+        background-color: var(--color-bg);
+        color: var(--text-color);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+/* Improve readability for page headers (e.g., Profil Saya) */
+.page-header h1, .page-header h2, .page-header h3, .page-header h4 {
+    color: var(--text-color);
+    font-weight: 700;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.12);
+}
+
+.page-header p, .page-header .lead {
+    color: var(--color-muted);
+    opacity: 1;
+}
+
+/* Ensure small headings inside cards also readable */
+.profile-card h4, .info-card h5, .card .card-header h5, .card .card-header h6 {
+    color: var(--text-color);
+}
+
+/* Explicit: make the profile page header text bright white for contrast */
+.profile-header-title {
+    color: #ffffff !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+}
+
+    a {
+        color: var(--link-color);
+        text-decoration: none;
+        transition: color .12s ease-in-out, opacity .12s ease-in-out;
+    }
+
+    a:hover, a:focus {
+        color: var(--color-primary-600);
+        text-decoration: underline;
+    }
+
+    button, .btn {
+        background-color: var(--color-primary);
+        color: #fff;
+        border-radius: .5rem;
+        padding: .5rem 1rem;
+        border: 1px solid transparent;
+        cursor: pointer;
+    }
+
+    button:focus, .btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 4px var(--focus-ring);
+    }
+
+    .card {
+        background: var(--color-surface);
+        border: 1px solid var(--border-color);
+        border-radius: .75rem;
+        padding: 1rem;
+    }
+
+    input, select, textarea {
+        background: #fff;
+        border: 1px solid var(--border-color);
+        border-radius: .5rem;
+        padding: .5rem .625rem;
+        color: var(--text-color);
+    }
+
+    input:focus, textarea:focus, select:focus {
+        box-shadow: 0 0 0 4px var(--focus-ring);
+        border-color: var(--color-primary);
+        outline: none;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        background: transparent;
+    }
+
+    th, td {
+        border-bottom: 1px solid var(--border-color);
+        padding: .75rem .5rem;
+        text-align: left;
+    }
+
+    .badge {
+        display: inline-block;
+        background: var(--color-secondary);
+        color: #fff;
+        padding: .25rem .5rem;
+        border-radius: .375rem;
+        font-size: .75rem;
+    }
+
+    /* Accessibility: focus outlines for keyboard users */
+    :focus {
+        outline: 3px solid transparent;
+        outline-offset: 2px;
+    }
+}
+
+/* Small utility tweaks to keep UI modern and consistent */
+.muted { color: var(--color-muted); }
+.surface { background: var(--color-surface); }
+.shadow-soft { box-shadow: 0 6px 18px rgba(11,20,34,0.06); }
+
+/* Override Bootstrap primary to use login gradient for consistency */
+.bg-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-600) 100%) !important;
+    color: #fff !important;
+}
+
+.btn-primary, .btn-custom-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-600) 100%);
+    color: #fff;
+    border: none;
+}
+
+.btn-primary:hover, .btn-custom-primary:hover {
+    filter: brightness(0.95);
+}
+
+.badge.bg-primary {
+    background: linear-gradient(90deg, var(--color-primary), var(--color-primary-600));
+    color: #fff;
+}
+
+/* Modal header to match login style when using inline gradient */
+.modal-header.bg-primary, .modal-header[style*='#667eea'], .modal-header[style*='#764ba2'] {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-600) 100%) !important;
+    color: #fff !important;
+}
+
+/* Nav active / links */
+.nav-link.active, .nav-link.active:focus {
+    color: #fff !important;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+}
+
+
